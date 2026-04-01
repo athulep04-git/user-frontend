@@ -35,13 +35,7 @@ function Header() {
 
       <NavbarCollapse>
         <div className="flex flex-col md:flex-row md:items-center md:gap-6">
-          <NavbarLink
-            as={Link}
-            to="/home"
-            className="text-white hover:text-gray-300"
-          >
-            Home
-          </NavbarLink>
+          
 
           {!userId && (
             <>
@@ -65,6 +59,13 @@ function Header() {
 
           {userId && (
             <>
+            <NavbarLink
+            as={Link}
+            to="/home"
+            className="text-white hover:text-gray-300"
+          >
+            Home
+          </NavbarLink>
               <NavbarLink
                 as={Link}
                 to="/profile"
