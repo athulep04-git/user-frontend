@@ -13,24 +13,33 @@ function Register() {
 
   const navigate = useNavigate();
 
-  const handleRegister =async () => {
-    console.log(userData);
-    const { username, email, password } = userData;
-    if (!username || !email || !password) {
-      alert("Please fill all details");
+  const handleRegister = async () => {
+  console.log(userData);
+
+  const { username, email, password } = userData;
+
+  // ✅ validation
+  if (!username || !email || !password) {
+    alert("Please fill all details");
+    return; // 🔥 important
+  }
+
+  try {
+    const response = await addUserAPI(userData);
+    console.log(response);
+
+    if (response.status === 201) {
+      alert("User registered successfully");
+
+
+      navigate("/login");
     }
-    else{
-        try{
-            const response=await addUserAPI(userData)
-            console.log(response);
-            
-        }
-        catch(err){
-            console.log(err);
-            
-        }
-    }
-  };
+
+  } catch (err) {
+    console.log(err);
+    alert("Registration failed");
+  }
+};
 
   return (
     <div className="relative min-h-screen">

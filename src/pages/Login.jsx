@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button, Label, TextInput, Card } from "flowbite-react";
 import { Link, useNavigate } from "react-router-dom";
+import { loginAPI } from "../services/allAPIs";
 
 function Login() {
 
@@ -11,14 +12,40 @@ function Login() {
 
   const navigate = useNavigate();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     console.log(userData);
+
+    const { email, password } = userData;
+    if (!email || !password) {
+      alert("Please fill all details");
+      return;
+    }
+
+    try {
+      const response = await loginAPI(userData);
+      console.log(response);
+      if (response.status === 200) {
+
+        alert("Login successful");
+
+        sessionStorage.setItem(
+          "userId",
+          response.data.existingUser._id
+        );
+
+        navigate("/home");
+      }
+
+    } catch (err) {
+      console.log(err);
+      
+    }
   };
 
   return (
     <div className="relative min-h-screen">
 
-
+     
       <div
         className="flex justify-center items-center min-h-screen bg-cover bg-center"
         style={{
@@ -26,9 +53,10 @@ function Login() {
         }}
       >
 
-         <div className="absolute inset-0 bg-black/60 z-0"></div>
+  
+        <div className="absolute inset-0 bg-black/60 z-0"></div>
 
- 
+     
         <Card className="w-[400px] shadow-2xl backdrop-blur-lg bg-white/90 relative z-10 rounded-2xl">
 
           <h2 className="text-3xl font-bold text-center mb-5 text-gray-800">
@@ -41,6 +69,7 @@ function Login() {
               type="email"
               className="mt-1"
               placeholder="Enter email"
+              value={userData.email}
               onChange={(e) =>
                 setUserData({ ...userData, email: e.target.value })
               }
@@ -53,6 +82,7 @@ function Login() {
               type="password"
               className="mt-1"
               placeholder="Enter password"
+              value={userData.password}
               onChange={(e) =>
                 setUserData({ ...userData, password: e.target.value })
               }
