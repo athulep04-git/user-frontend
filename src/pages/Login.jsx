@@ -35,6 +35,9 @@ function Login() {
 
         navigate("/home");
       }
+      else{
+        alert("login fail check your email and password")
+      }
 
     } catch (err) {
       console.log(err);

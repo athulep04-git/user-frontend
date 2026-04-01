@@ -13,3 +13,11 @@ export const loginAPI = async (reqBody) => {
 export const getUsersAPI = async () => {
   return await commonAPI("GET", `${serverURL}/api/getusers`,{}, {});
 };
+
+export const getOneUserAPI = async (id) => {
+  return await commonAPI("GET",`${serverURL}/api/getAuser/${id}`,{},{});
+};
+
+export const deleteUserAPI = async (id) => {
+  return await commonAPI("DELETE",`${serverURL}/api/deleteuser/${id}`,{},{});
+};
