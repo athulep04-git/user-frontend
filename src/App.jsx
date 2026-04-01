@@ -7,6 +7,7 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import UpdateProfile from './pages/UpdateProfile';
 import Home from './pages/Home';
+import UserDetails from './pages/UserDetails';
 
 function App() {
  
@@ -20,6 +21,7 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/update" element={<UpdateProfile />} />
         <Route path="/home" element={<Home />} />
+        <Route path="/user/:id" element={<UserDetails/>} />
       </Routes> 
     
     </>

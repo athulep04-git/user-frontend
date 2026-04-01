@@ -41,7 +41,7 @@ function Home() {
               <h3 className="text-xl font-semibold">{item.username}</h3>
               <p className="text-gray-600">{item.email}</p>
 
-              <Link to="/profile">
+              <Link to={`/user/${item._id}`}>
                 <Button size="sm" className="mt-3 w-full">
                   View Profile
                 </Button>

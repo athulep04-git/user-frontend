@@ -21,3 +21,7 @@ export const getOneUserAPI = async (id) => {
 export const deleteUserAPI = async (id) => {
   return await commonAPI("DELETE",`${serverURL}/api/deleteuser/${id}`,{},{});
 };
+
+export const updateUserAPI = async (id, reqBody) => {
+  return await commonAPI("PUT",`${serverURL}/api/updateuser/${id}`,reqBody,{});
+};

@@ -13,12 +13,9 @@ function Profile() {
   const getUser = async () => {
     try {
       const res = await getOneUserAPI(userId);
-      console.log(res);
-
       if (res.status === 200) {
         setUser(res.data.oneUser);
       }
-
     } catch (err) {
       console.log(err);
     }
@@ -29,18 +26,17 @@ function Profile() {
   }, []);
 
   const handleDelete = async () => {
-    const confirmDelete = window.confirm("Are you sure you want to delete?");
+    const confirmDelete = window.confirm("Are you sure?");
     if (!confirmDelete) return;
 
     try {
       const res = await deleteUserAPI(userId);
 
       if (res.status === 200) {
-        alert("User deleted successfully");
+        alert("User deleted");
         sessionStorage.removeItem("userId");
         navigate("/");
       }
-
     } catch (err) {
       console.log(err);
       alert("Delete failed");
@@ -48,27 +44,50 @@ function Profile() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
+    <div
+      className="relative min-h-screen flex justify-center items-center bg-cover bg-center"
+      style={{
+        backgroundImage: `url("https://images.unsplash.com/photo-1498050108023-c5249f4df085")`
+      }}
+    >
 
-      <Card className="w-[400px] text-center shadow-xl">
+      <div className="absolute inset-0 bg-black/60 z-0"></div>
 
-        <h2 className="text-2xl font-bold mb-4">Profile</h2>
+      <Card className="w-[420px] backdrop-blur-lg bg-white/90 shadow-2xl rounded-2xl relative z-10 text-center p-5">
 
-        <p className="text-lg">
-          <strong>Username:</strong> {user.username}
+        <div className="flex justify-center mb-4">
+          <div className="w-20 h-20 rounded-full bg-blue-500 flex items-center justify-center text-white text-2xl font-bold">
+            {user.username ? user.username[0].toUpperCase() : "U"}
+          </div>
+        </div>
+
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          My Profile
+        </h2>
+
+    
+        <p className="text-gray-700 text-lg">
+          <span className="font-semibold">Username:</span> {user.username}
+        </p>
+        <p className="text-gray-700 text-lg mt-2">
+          <span className="font-semibold">Email:</span> {user.email}
         </p>
 
-        <p className="text-lg mt-2">
-          <strong>Email:</strong> {user.email}
-        </p>
+        <hr className="my-4" />
 
-        <div className="flex gap-3 mt-5 justify-center">
 
-          <Link to="/update">
-            <Button color="warning">Edit</Button>
+        <div className="flex gap-3 justify-center">
+
+          <Link to="/update" className="w-full">
+            <Button className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold">
+              Edit
+            </Button>
           </Link>
 
-          <Button color="failure" onClick={handleDelete}>
+          <Button
+            onClick={handleDelete}
+            className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold"
+          >
             Delete
           </Button>
 
